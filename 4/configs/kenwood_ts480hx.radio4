@@ -1,0 +1,266 @@
+; Radio configuration file.
+; Edit it manually only If you know what you are doing
+
+; **** Generic section ****
+
+TIMESTAMP=10/13/2025|10:45:07
+DESCRIPTION=Default config|Work in progress
+AUTHOR=Dan Toma|YO3GGX
+VERSION=4
+BRAND=KENWOOD
+MODEL=TS480HX
+PIC=ts480.png
+SIGRADIOS=$1gG49@A10XsG
+
+; Device Mode 
+; 1 - standard CAT, no decoding inside this app, possible waterfall through serial CAT (ex. IC7300, IC705), audio DSP
+; 3 - audio IQ based radios (Malahit DSP, SoftRock, etc.), decoding inside this app, CAT commands still supported for special functions
+; 4 - RTLSDR or RSP1A devices over standard rtl_tcp/rsp_tcp
+; 5 - RSP devices over extended rsp_tcp
+; 6 - IQ wave file (local or remote through http(s)
+; 7 - (tr)uSDX, use audio in/out over serial port
+
+DEVICEMODE=1
+
+; Rx only mode
+; 0 - default, both Rx and Tx
+; 1 - Rx only (PTT disabled)
+RXONLY=0
+
+; Location for the radio User Guide (HTML or PDF file)
+USERGUIDE=https://kasc.kenwood.com/files/images/products/product_id_258/file_category_10/TS-480HX-TS-480SAT_Instruction_Manual.pdf
+
+; Location for the CAT protocol documentation (HTML or PDF file)
+CATPROTOCOL=https://www.kenwood.com/i/products/info/amateur/ts_480/pdf/ts_480_pc.pdf
+
+; Radio Address (used only for iCOM radios)
+; Hexa format (2 chars)
+RADIOADDRESS=
+
+; Frequency coverage, in Hz, sections separated by ','
+; format: FRANGE=f1-f2,f3-f4,f5-f6,...
+FRANGE=500000-54000000
+
+; Frequency step per frequency range, in KHz, freq range in Hz
+; format: FSTEP=<brute_step1>/<fine_step1>=<freq_interval1_min>-<freq_interval1_max>,<brute_step2>/<fine_step2>=<freq_interval2_min>-<freq_interval2_max>, ...
+; brute for +/-, fine for knob tunning
+FSTEP=0.1/0.01=100000-87499999,100/5=87500000-107999999,1/0.01=108000000-136999999,25/0.01=137000000-137995000,6.25/0.01=138000000-173999999,25/0.01=174000000-215999999,12.5/0.01=216000000-224999999,12.5/0.01=225000000-469999999,25/0.01=470000000-1300000000
+
+; CAT command / radio answer prefix (in standard command format), empty string if none
+PREFIX=
+
+; CAT command / radio answer suffix (in standard command format), empty string if none
+SUFFIX=3B
+
+; Command / radio answer length (in bytes), if fixed length, 0 if variable length
+LENGTH=0
+
+
+; Interval (in ms) between succesive commands sent to the radio. Usual is 0, but with some radios a bigger delay may be required to prevend overlapping answers.
+INTERVAL=0
+
+; TXPWR used by the application during the tuning and SWR scan processes  
+TUNEPWR=10
+
+; MODE used by the application during the tuning and SWR scan processes 
+TUNEMODE=FM
+
+; Serial Interface, pin used and mode (PTT must be on of off during keying) for CW keying .
+; 	0=CATcom/NOPTT
+; 	1=CATcom/PTT
+; 	2=PTTcom/NOPTT
+; 	3=PTTcom/PTT
+CWKEY=0
+
+; Use PTT over CAT in CW mode
+CWCATPTT=ON
+
+; List of available Bands
+BANDS=160m,80m,40m,30m,20m,17m,15m,12m,11m,10m,6m
+
+; Parameters(s) to be set when connected/disconnected to/from the radio (ex. commands to control external devices, PSUs, antennas, etc.)
+; format param1=value1,param2=value2,...
+; you can add as a command a pause in the standard format PAUSE=xxxx
+; 'paramx' can be any of the radio parameters (including script names)
+; if POWER=ON is used, then this must be in the first position
+; example:
+; ONCONNECT=FREQ=3705000,MODE=LSB,<P1000>,AFVOL=50
+ONCONNECT=AUTOINFO=OFF,METERSEL=SWR
+ONDISCONNECT=
+
+; Waterfall section (only for supported radios)
+WFON=
+WFOFF=
+
+; List of parameters to be used as favorites for the option buttons - 2(top)+5(base)+1(extra - tunning knob bottom left)
+; Use NONE if you want to keep respective button empty
+FAVORITES=MODE,VFO,NB,AGCTIME,PAMP,ATT,NR,ATU
+
+; Standard command format: 
+; cmdtype_cmdname=byte1,byte2,...
+;  where cmdtype can be SET,READ,PAT(pattern)
+;  For a specific parameter/setting, cmdname must be identical for SET, READ, PAT And CAL !!!
+
+; **** SET commands section ****
+
+; Available tags For SET commands:
+; xx,xx,...      - bytes represented As hex string values
+; NxFE (ex. 128xFE) - to send the same byte (FE in this case) for N times (128 in this case)
+; b10010110 - a binary represented number (can have different than 8 bits)
+; <A> - For Icom radios, automatically replaced with radio address 
+; <Sabcdef> - string 'abcdef' (one byte per char)
+; <Cx> - 'x' - char digit, from 0 to F(15-1000THz)
+; <Dxy> - 'x' and 'y' - 2 BCD packed digits in the same byte, from F(15-1000THz) To 0(Hz)
+; <Pxxyu> - add a 'xyzu' ms delay between 2 consecutoive bytes
+; {name1=hex1;name2=hex2; ...}  
+;   For Each named status (name1, name2, etc), set the byte with the corresponding hexadecimal value (hex1, hex2, etc.)
+; 	If the value is in string format, include it quotation marks ('...')
+; You can have set commands affected by other parameters. For example SET_MODE For IC7300 radios:
+;   SET_MODE=FE,FE,<A>,E0,06,{MODE:LSB=00;USB=01;AM=02;CW=03;RTTY=04;FM=05;CWR=07;RTR=08;},{FILT:FLT1=01;FLT2=02;FLT3=03;},FD
+;   replace FLT parameter with the current value
+;   If value Is a string, Not a hex value, use quotation marks ('...'). 
+;   Let's take as example Yaesu FT450, where SET_FREQ depends on VFO
+;   SET_FREQ=<SF>,<VFO:A='A';B='B';>,<C7>,<C6>,<C5>,<C4>,<C3>,<C2>,<C1>,<C0>,<S;>		
+; <LIN|val0;val1;val2;val3;M;stp;> - used for slider ('analogic') commands
+;   val0=min value to be sent to the radio, val1=maximum value to be sent to the radio
+;   val2=minimum parameter value, val3=maximum parameter value
+;	 M=measuring unit (W,Hz,%,etc.)
+;	 stp=change step
+;   example for tx power from 1 to 100W, but value to be sent is between 0 and 255:  SET_TXPWR=<LIN|0;255;5;100;W;1;>,...
+
+; specific tags used by Yaesu FT8x7 radios only
+;   <WEaaaa;bbbbbbbb;bbbbbbbb> - write EEPROM location aaaa (hex value) with first byte (As binary string) and Next locatiom with the second byte
+;	 	use x For the bits keeping old value) and numbers from 1for the bits containing parameter
+;		bits value depending on parameter are represented in the standard way
+;		example: SET_AGC=<WE0057;xxxxxx11;xxxxxxxx;>,{AUTO=00;FAST=01;SLOW=10;OFF=11;}
+;   <REaaaa> - read eeprom from the location aaaa (hex value) - Return 2 bytes
+; Custom commands (scripts to be executed on the system where jAReC runs)are defined like any CAT command, using the following format:
+;   SET_SCRIPTNAME=[full_path_to_the_executable_name and parameters, if any]
+;   example:
+;   SET_JAVAVER=["C:\\Program Files\\Java\\jre1.8.0_251\\bin\\java.exe" -version]
+;   Replace '\'  with '\\' in the file path for Windows systems
+;	 Include command in ' " ' if contains spaces
+;   Returned value (if any) will be displayed as a toast message
+; You can add multiple definitions for a specific parameter (ex. icom patterns for MODE, FREQ).
+;	Keep the same parameter name and add one or more '*' at the end of the parametername
+
+SET_AFVOL=<LIN|0;255;0;100;%;1;>,<SAG0>,<C2>,<C1>,<C0>,<S;>
+SET_AGC=<SGT00>,{OFF=<S0>;SLOW=<S2>;FAST=<S1>;},<S;>
+SET_ANT=<SAN>,{ANT1=<S1>;ANT2=<S2>;},<S;>
+SET_ATT=<SRA0>,{OFF=<S0>;ON=<S1>;},<S;>
+SET_ATU=<SAC>,{OFF=<S00>;RX=<S100>;TX=<S010>;RXTX=<S110>;TUNE=<S111>;},<S;>
+SET_AUTOINFO=<SAI>,{OFF=<S0>;ON=<S2>;},<S;>
+SET_CTCSS=<SCT>,{OFF=<S0>;ON=<S1>;},<S;>
+SET_CTCSFRQ=<SCN>,{67Hz=<S01>;71.9Hz=<S02>;74.4Hz=<S03>;77Hz=<S04>;79.7Hz=<S05>;82.5Hz=<S06>;85.4Hz=<S07>;88.5Hz=<S08>;91.5Hz=<S09>;94.8Hz=<S10>;97.4Hz=<S11>;100Hz=<S12>;103.5Hz=<S13>;107.2Hz=<S14>;110.9Hz=<S15>;114.8Hz=<S16>;118.8Hz=<S17>;123Hz=<S18>;127.3Hz=<S19>;131.8Hz=<S20>;136.5Hz=<S21>;141.3Hz=<S22>;146.2Hz=<S23>;151.4Hz=<S24>;156.7Hz=<S25>;162.2Hz=<S26>;167.9Hz=<S27>;173.8Hz=<S28>;179.9Hz=<S29>;186.2Hz=<S30>;192.8Hz=<S31>;203.5Hz=<S32>;210.7Hz=<S33>;218.1Hz=<S34>;225.7Hz=<S35>;233.6Hz=<S36>;241.8Hz=<S37>;250.3Hz=<S38>;},<S;>
+SET_FREQ=<SF>,{VFO:A=<SA0>;B=<SB0>;},{FREQ:<C9><C8><C7><C6><C5><C4><C3><C2><C1><C0>;},<S;>
+SET_METERSEL=<SRM>,{SWRMTR=<S1>;ALCMTR=<S3>;},<S;>
+SET_MICGAIN=<LIN|0;100;0;100;%;1;>,<SMG>,<C2>,<C1>,<C0>,<S;>
+SET_MODE=<SMD>,{LSB=<S1>;USB=<S2>;CW=<S3>;FM=<S4>;AM=<S5>;FSK=<S6>;CWR=<S7>;FSK-R=<S9>;},<S;>
+SET_MONITOR=<LIN|0;9;0;9; ;1;>,<SML>,<C2>,<C1>,<C0>,<S;>
+SET_NB=<SNB>,{OFF=<S0>;ON=<S1>;},<S;>
+SET_NBLVL=<LIN|1;10;1;10; ;1;>,<SNL>,<C2>,<C1>,<C0>,<S;>
+SET_NR=<SNR>,{OFF=<S0>;NR1=<S1>;NR2=<S2>;},<S;>
+SET_NRLEVEL=<LIN|0;9;0;9; ;1;>,<SRL>,<C1>,<C0>,<S;>
+SET_PAMP=<SPA>,{OFF=<S0>;ON=<S1>;},<S;>
+SET_POWER=<SPS>,{OFF=<S0>;ON=<S1>;},<S;>
+SET_PTT={OFF=<SRX>;ON=<STX0>;},<S;>
+SET_RFGAIN=<LIN|0;100;0;100;%;1;>,<SRG>,<C2>,<C1>,<C0>,<S;>
+SET_RIT=<LIN|-99999;+99999;-99999;+99999;Hz;10;>,<SRC;R>,{+=<SU>;-=<SD>;},<C4>,<C3>,<C2>,<C1>,<C0>,<S;>
+SET_SPROC=<SPR>,{OFF=<S0>;ON=<S1>;},<S;>
+SET_SQUELCH=<LIN|0;255;0;100;%;1;>,<SSQ0>,<C2>,<C1>,<C0>,<S;>
+SET_TXPWR=<LIN|5;200;5;200;W;1;>,<SPC>,<C2>,<C1>,<C0>,<S;>
+SET_VFO=<SFR>,{A=<S0>;B=<S1>;},<S;>
+SET_VOX=<SVX>,{OFF=<S0>;ON=<S1>;},<S;>
+SET_VOXDLY=<LIN|0;3000;0;3000;ms;150;>,<SVD>,<C3>,<C2>,<C1>,<C0>,<S;>
+SET_VOXGAIN=<LIN|0;9;0;100;%;1>,<SVG>,<C2>,<C1>,<C0>,<S;>
+
+; **** READ commands section ****
+; Read commands used for polling
+; iCOM radios can be set with 'CI-V Transceive ON'. Then some parameters (frequency, mode and filter)
+;   are automatically sent by the radio when changed. No need to be read by the application
+READ_AFVOL=<SAG0;>
+READ_AGC=<SGT;>
+READ_ALCMETER=<SRM;>
+READ_ANT=<SAN;>
+READ_ATT=<SRA;>
+READ_ATU=<SAC;>
+READ_AUTOINFO=<SAI;>
+READ_CTCSS=<SCT;>
+READ_CTCSFRQ=<SCN;>
+READ_FREQ=<SF>,{VFO:A=<SA>;B=<SB>;},<S;>
+READ_METERSEL=
+READ_MICGAIN=<SMG;>
+READ_MODE=<SMD;>
+READ_MONITOR=<SML;>
+READ_NB=<SNB;>
+READ_NBLVL=<SNL;>,<C2>,<C1>,<C0>,<S;>
+READ_NR=<SNR;>
+READ_NRLEVEL=<SRL;>
+READ_PAMP=<SPA;>
+READ_POWER=<SPS;>
+READ_PTT=
+READ_PWRMETER=<SSM0;>
+READ_RFGAIN=<SRG;>
+READ_RIT=
+READ_SMETER=<SSM0;>
+READ_SPROC=<SPR;>
+READ_SQUELCH=<SSQ0>,<S;>
+READ_SWRMETER=<SRM;>
+READ_TXPWR=<SPC;>
+READ_VFO=<SFR;>
+READ_VOX=<SVX;>
+READ_VOXDLY=<SVD;>,<S;>
+READ_VOXGAIN=<SVG;>
+READ_XIT=<SXT;>
+
+; **** PATterns section ****
+; Patterns used to interpret data received from the radio
+; similar tags as for set/read commands
+; for slider commands, value definition is taken from the READ commands definition
+; use XX for bytes that can have any value
+; a binary represented received byte can contan 'v' for the bits representing a value, or x for the bits that can have any value
+; if more patterns for a single parameter, add one or more '*' at the end of the parameter name and add it to the LSTPARAMS
+PAT_AFVOL=<SAG0>,<C2>,<C1>,<C0>,<S;>
+PAT_AGC=<SGT00>,{<S0>=OFF;<S2>=SLOW;<S1>=FAST},<S;>
+PAT_ALCMETER=<SRM3>,<C3>,<C2>,<C1>,<C0>,<S;>
+PAT_ANT=<SAN>,{<S1>=ANT1;<S2>=ANT2;},<S;>
+PAT_ATT=<SRA0>,{<S0>=OFF;<S1>=ON;},XX,XX,<S;>
+PAT_ATU=<SAC>,{ATU:<S000>=OFF;<S100>=RX;<S010>=TX;<S110>=RXTX;TUNE=<S111>;},<S;>
+PAT_AUTOINFO=<SAI>,{<S0>=OFF;<S2>=ON;},<S;>
+PAT_CTCSS=<SCT>,{<S0>=OFF;<S1>=ON;},<S;>
+PAT_CTCSFRQ=<SCN>,{<S00>=67Hz;<S01>=67Hz;<S02>=71.9Hz;<S03>=74.4Hz;<S04>=77Hz;<S05>=79.7Hz;<S06>=82.5Hz;<S07>=85.4Hz;<S08>=88.5Hz;<S09>=91.5Hz;<S10>=94.8Hz;<S11>=97.4Hz;<S12>=100Hz;<S13>=103.5Hz;<S14>=107.2Hz;<S15>=110.9Hz;<S16>=114.8Hz;<S17>=118.8Hz;<S18>=123Hz;<S19>=127.3Hz;<S20>=131.8Hz;<S21>=136.5Hz;<S22>=141.3Hz;<S23>=146.2Hz;<S24>=151.4Hz;<S25>=156.7Hz;<S26>=162.2Hz;<S27>=167.9Hz;<S28>=173.8Hz;<S29>=179.9Hz;<S30>=186.2Hz;<S31>=192.8Hz;<S32>=203.5Hz;<S33>=210.7Hz;<S34>=218.1Hz;<S35>=225.7Hz;<S36>=233.6Hz;<S37>=241.8Hz;<S38>=250.3Hz;},<S;>
+PAT_FREQ=<SF>,{VFO:<SA0>=A;<SB0>=B;},{FREQ:<C9><C8><C7><C6><C5><C4><C3><C2><C1><C0>;},<S;>
+PAT_METERSEL=
+PAT_MICGAIN=<SMG>,<C2>,<C1>,<C0>,<S;>
+PAT_MODE=<SMD>,{<S1>=LSB;<S2>=USB;<S3>=CW;<S4>=FM;<S5>=AM;<S6>=FSK;<S7>=CWR;<S9>=FSK-R;},<S;>
+PAT_MONITOR=<SML>,<C2>,<C1>,<C0>,<S;>
+PAT_NB=<SNB>,{<S0>=OFF;<S1>=ON;},<S;>
+PAT_NR=<SNR>,{<S0>=OFF;<S1>=NR1;<S2>=NR1;},<S;>
+PAT_NRLEVEL=<SRL>,<C1>,<C0>,<S;>
+PAT_PAMP=<SPA>,{<S0>=OFF;<S1>=ON;},XX,<S;>
+PAT_POWER=<SPS>,{<S0>=OFF;<S1>=ON;},<S;>
+PAT_PTT=<S>,{<SRX>=OFF;<STX0>=ON;<STX1>=ON;},<S;>	
+PAT_PWRMETER=[T]<SSM0>,<C3>,<C2>,<C1>,<C0>,<S;>
+PAT_RFGAIN=<SRG>,<C2>,<C1>,<C0>,<S;>
+PAT_RIT=
+PAT_SMETER=[R]<SSM0>,<C3>,<C2>,<C1>,<C0>,<S;>
+PAT_SPROC=<SPR>,{<S0>=OFF;<S1>=ON;},<S;>
+PAT_SQUELCH=<SSQ0>,<C2>,<C1>,<C0>,<S;>
+PAT_SWRMETER=<SRM1>,<C3>,<C2>,<C1>,<C0>,<S;>
+PAT_TXPWR=<SPC>,<C2>,<C1>,<C0>,<S;>
+PAT_VFO=<SFR>,{<S0>=A;<S1>=B;},<S;>
+PAT_VOX=<SVX>,{<S0>=OFF;<S1>=ON;},<S;>
+PAT_VOXDLY=<SVD>,<C3>,<C2>,<C1>,<C0>,<S;>
+PAT_VOXGAIN=<SVG>,<C2>,<C1>,<C0>,<S;>
+PAT_XIT=<SXT>,{<S0>=OFF;<S1>=ON;},<S;>
+; **** CALibration section ****
+;  used for the meters
+;  the format of the interpolation points are returned_value=parameter_value
+CAL_ALCMETER=0=0,30=100
+CAL_MODMETER=
+CAL_PWRMETER=0=0,6=10,12=25,18=50,28=100
+CAL_SMETER=0=0,3=100,6=300,9=500,12=700,15=900,20=920,25=940,30=960
+CAL_SWRMETER=0=0,6=1.5,11=2,15=3,30=999
+CAL_VLTMETER=
+
+; **** End of Radio Configuration File ****

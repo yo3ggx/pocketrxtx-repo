@@ -3,7 +3,7 @@
 
 ; **** Generic section ****
 
-TIMESTAMP=12/17/2026|16:53 UTC
+TIMESTAMP=12/17/2026|17:20 UTC
 DESCRIPTION=Default configuration file|Work in progress
 AUTHOR=Dan Toma|YO3GGX
 VERSION=4
@@ -86,7 +86,7 @@ ONCONNECT=ECHO=OFF,AUTOINFO=ON,VFO=A,SCOPDATA=OFF,USBCW=DTR,USBPTT=RTS,PTT=OFF
 ONDISCONNECT=PTT=OFF
 
 ; Waterfall section (only for supported radios)
-WFON=SCOPE=ON,SCOPMODE=CENTER,WFBW=1MHz,VBW=NARROW,SCOPEREF=0,SCOPESPD=SLOW,SCOPDATA=ON
+WFON=SCOPE=ON,SCOPMODE=SCROLL-C,WFBW=1MHz,VBW=NARROW,SCOPEREF=0,SCOPESPD=FAST,SCOPDATA=ON
 WFOFF=SCOPDATA=OFF
 
 ; List of parameters to be used as favorites for the option buttons - 2(top)+5(base)+1(extra - tunning knob bottom left)

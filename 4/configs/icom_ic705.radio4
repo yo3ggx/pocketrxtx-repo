@@ -73,7 +73,7 @@ TUNEMODE=FM
 CWKEY=1
 
 ; List of available Bands
-BANDS=160m,80m,60m,40m,30m,20m,17m,15m,12m,11m,10m,6m,4m,FM,AIR,2m,70cm
+BANDS=160m,80m,60m,40m,30m,20m,17m,15m,12m,11m,10m,6m,FM-OIRT,4m,FM-CCIR,AIR,2m,70cm
 
 ; Parameters(s) to be set when connected/disconnected to/from the radio (ex. commands to control external devices, PSUs, antennas, etc.)
 ; format param1=value1,param2=value2,...

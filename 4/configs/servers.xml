@@ -33,7 +33,7 @@
 	</server>
 	<server>
 		<callsign>Bordeaux</callsign>
-		<url>http://ham.websdrbordeaux.fr:8000</url>
+		<url>https://ham.websdrbordeaux.fr</url>
 		<locator>IN94rp</locator>
 		<city>Gironde</city>
 		<county>Nouvelle-Aquitaine</county>
@@ -43,7 +43,7 @@
 	</server>
 	<server>
 		<callsign>Bordeaux/2</callsign>
-		<url>http://freebands.websdrbordeaux.fr:9000</url>
+		<url>https://freebands.websdrbordeaux.fr</url>
 		<locator>IN94qu</locator>
 		<city>Gironde</city>
 		<county>Nouvelle-Aquitaine</county>

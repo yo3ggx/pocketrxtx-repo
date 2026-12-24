@@ -3,7 +3,7 @@
 
 ; **** Generic section ****
 
-TIMESTAMP=12/17/2026|17:20 UTC
+TIMESTAMP=12/24/2026|5:20 UTC
 DESCRIPTION=Default configuration file|Work in progress
 AUTHOR=Dan Toma|YO3GGX
 VERSION=4
@@ -73,7 +73,7 @@ TUNEMODE=FM
 CWKEY=1
 
 ; List of available Bands
-BANDS=160m,80m,60m,40m,30m,20m,17m,15m,12m,11m,10m,6m,FM-OIRT,4m,FM-CCIR,AIR,2m,70cm
+BANDS=160m,80m,60m,40m,30m,20m,17m,15m,12m,11m,10m,6m,FM-OIRT,4m,FM-CCIR,AIR,2m,70cm,PMR
 
 ; Parameters(s) to be set when connected/disconnected to/from the radio (ex. commands to control external devices, PSUs, antennas, etc.)
 ; format param1=value1,param2=value2,...

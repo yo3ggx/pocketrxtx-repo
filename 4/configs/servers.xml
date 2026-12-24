@@ -349,13 +349,13 @@
 	<!-- NovaSDR servers section -->
 	<server>
 		<callsign>K3FEF</callsign>
-		<url>http://novasdr.k3fef.com:9002</url>
+		<url>https://ubersdr.k3fef.com/</url>
 		<locator>FN21mh</locator>
 		<city>Milford</city>
 		<county>Pike County</county>
 		<country>USA</country>
 		<sdrxml>repo</sdrxml>
-		<type>novasdr</type>
+		<type>ubersdr</type>
 	</server>
 	<!-- End NovaSDR servers section -->
 

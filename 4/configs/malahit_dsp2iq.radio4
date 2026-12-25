@@ -4,6 +4,8 @@
 ; **** Generic section ****
 
 TIMESTAMP=12/25/2026|06:42 UTC
+DESCRIPTION=Default configuration file
+AUTHOR=Dan Toma|YO3GGX
 VERSION=5
 BRAND=MALAHIT
 MODEL=DSP2IQ

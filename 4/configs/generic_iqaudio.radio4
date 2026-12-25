@@ -4,7 +4,9 @@
 ; **** Generic section ****
 
 TIMESTAMP=12/25/2026|08:27 UTC
-VERSION=5
+DESCRIPTION=Default configuration file
+AUTHOR=Dan Toma|YO3GGX
+VERSION=4
 BRAND=GENERIC
 MODEL=IQAUDIO
 PIC=iqaudio.png
@@ -16,7 +18,7 @@ SIGRADIOS=
 ; 3 - (tr)uSDX, use audio in/out over serial port
 
 DEVICEMODE=2
-IQ_SAMPLERATE=48000
+IQ_SAMPLERATE=128000
 IQ_SWAP=0
 IQ_CENTERFREQ=7100000
 

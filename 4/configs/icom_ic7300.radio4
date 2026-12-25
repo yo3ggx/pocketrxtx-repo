@@ -3,7 +3,7 @@
 
 ; **** Generic section ****
 
-TIMESTAMP=12/17/2026|18:10 UTC
+TIMESTAMP=12/25/2026|06:10 UTC
 DESCRIPTION=Validated config file
 AUTHOR=Dan Toma (YO3GGX)
 VERSION=4
@@ -14,11 +14,8 @@ SIGRADIOS=$1gG49@A10XsG
 
 ; Device Mode 
 ; 1 - standard CAT, no decoding inside this app, possible waterfall through serial CAT (ex. IC7300, IC705), audio DSP
-; 3 - audio IQ based radios (Malahit DSP, SoftRock, etc.), decoding inside this app, CAT commands still supported for special functions
-; 4 - RTLSDR or RSP1A devices over standard rtl_tcp/rsp_tcp
-; 5 - RSP devices over extended rsp_tcp
-; 6 - IQ wave file (local or remote through http(s)
-; 7 - (tr)uSDX, use audio in/out over serial port
+; 2 - audio IQ based radios (Malahit DSP, SoftRock, etc.), decoding inside this app, CAT commands still supported for special functions
+; 3 - (tr)uSDX, use audio in/out over serial port
 
 DEVICEMODE=1
 

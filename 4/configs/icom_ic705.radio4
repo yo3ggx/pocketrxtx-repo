@@ -4,7 +4,7 @@
 ; **** Generic section ****
 
 TIMESTAMP=12/24/2026|5:20 UTC
-DESCRIPTION=Default configuration file|Work in progress
+DESCRIPTION=Default configuration file
 AUTHOR=Dan Toma|YO3GGX
 VERSION=4
 BRAND=ICOM

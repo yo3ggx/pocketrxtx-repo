@@ -1,0 +1,68 @@
+; Radio configuration file.
+; Edit it manually only If you know what you are doing
+
+; **** Generic section ****
+
+TIMESTAMP=12/25/2026|08:27 UTC
+VERSION=5
+BRAND=GENERIC
+MODEL=IQAUDIO
+PIC=iqaudio.png
+SIGRADIOS=
+
+; Device Mode 
+; 1 - standard CAT, no decoding inside this app, possible waterfall through CAT (ex. IC7300, IC705), audio DSP
+; 2 - audio IQ based radios (Malahit DSP, SoftRock, etc.), decoding inside this app, CAT commands still supported for special functions
+; 3 - (tr)uSDX, use audio in/out over serial port
+
+DEVICEMODE=2
+IQ_SAMPLERATE=48000
+IQ_SWAP=0
+IQ_CENTERFREQ=7100000
+
+; Rx only mode
+; 0 - default, both Rx and Tx
+; 1 - Rx only (PTT disabled)
+RXONLY=1
+
+; Frequency coverage, in Hz, sections separated by ','
+; 128 kHz span around 7100000 Hz center frequency (+/- 64 kHz)
+FRANGE=7036000-7164000
+
+; Frequency step per frequency range, in KHz, freq range in Hz
+FSTEP=1/0.01=7036000-7164000
+
+; CAT command / radio answer prefix/suffix (unused for fixed-LO IQ-only)
+PREFIX=
+SUFFIX=
+LENGTH=0
+INTERVAL=0
+CWKEY=0
+
+; List of available Bands
+BANDS=40m
+
+ONCONNECT=
+ONDISCONNECT=
+
+; List of all SET/READ/PAT/CAL parameters
+LSTPARAMS=MODE
+
+; **** SET commands section ****
+SET_MODE=(LSB,USB,CW,AM,NFM|LSB|none|none)
+
+; **** READ commands section ****
+
+; **** PATterns section ****
+
+; **** CALibration section ****
+CAL_ALCMETER=
+CAL_MODMETER=
+CAL_PWRMETER=
+CAL_SMETER=
+CAL_SWRMETER=
+
+; List of radio parameters to be displayed in the Pocket RxTx/jAReC v4 GUI
+LSTLABELS=MODE
+
+; **** End of Radio Configuration File ****

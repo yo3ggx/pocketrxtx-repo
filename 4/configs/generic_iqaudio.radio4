@@ -3,7 +3,7 @@
 
 ; **** Generic section ****
 
-TIMESTAMP=12/25/2026|09:27 UTC
+TIMESTAMP=12/25/2026|10:13 UTC
 DESCRIPTION=Default configuration file
 AUTHOR=Dan Toma|YO3GGX
 VERSION=4
@@ -28,8 +28,8 @@ IQ_CENTERFREQ=7100000
 RXONLY=1
 
 ; Frequency coverage, in Hz, sections separated by ','
-; 128 kHz span around 7100000 Hz center frequency (+/- 64 kHz)
-FRANGE=7036000-7164000
+; Leave empty for fixed-LO IQ-only radios; calculated from IQ_CENTERFREQ +/- IQ_SAMPLERATE/2
+FRANGE=
 
 ; Frequency step per frequency range, in KHz, freq range in Hz
 FSTEP=1/0.01=7036000-7164000
